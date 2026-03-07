@@ -1,7 +1,5 @@
 # HU01 – Crear evento
 
-**Autor:** @Deivid  
-**Última actualización:** hoy
 
 ### Descripción
 Como organizador de eventos quiero crear un nuevo evento en la plataforma ingresando todos sus datos para que los usuarios puedan verlo y comprar entradas. Los datos requeridos son nombre del evento, fecha, hora, lugar, patrocinador, número total de boletas y la cantidad de boletas para cada zona A, B y C con sus precios respectivos.
