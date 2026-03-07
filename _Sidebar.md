@@ -14,4 +14,4 @@
 
 #### Versión anterior
 
-[Diagrama de clases](Diagrama_de_clases)
+* [Diagrama de clases](Diagrama_de_clases)
