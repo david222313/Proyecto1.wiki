@@ -10,8 +10,7 @@
 
 #### Diseño
 
-[Prototipos](Prototipos)
+*[Prototipos](Prototipos)
 
 
 [Diagrama de clases](Diagrama_de_clases)
-[Descripción](Descripción)
