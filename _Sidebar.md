@@ -3,10 +3,12 @@
 
 * [[Diagrama de casos de uso]]
 
-#### Analisis
+#### Análisis
 
 * [Requerimientos](Requerimientos)
 * [[Listado de Historias de Usuario]]
+
+#### Diseño
 
 [Prototipos](Prototipos)
 
