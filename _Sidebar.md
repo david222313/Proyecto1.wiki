@@ -10,7 +10,7 @@
 
 #### Diseño
 
-*[Prototipos](Prototipos)
+* [Prototipos](Prototipos)
 
 #### Versión anterior
 
