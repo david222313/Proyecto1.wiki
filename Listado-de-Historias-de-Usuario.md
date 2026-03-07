@@ -1,7 +1,5 @@
 # Listado de Historias de Usuario
 
-Deivid · Actualizado hoy · 1 versión
-
 | Código | Nombre | Tamaño | Prioridad | Encargado |
 |--------|--------|--------|-----------|-----------|
 | HU01 | Crear evento | L | Alta | @Deivid |
