@@ -6,11 +6,10 @@
 #### Analisis
 
 * [Requerimientos](Requerimientos)
-
-[Diagrama de clases](Diagrama_de_clases)
+* [[Listado de Historias de Usuario]]
 
 [Prototipos](Prototipos)
 
 
-
+[Diagrama de clases](Diagrama_de_clases)
 [Descripción](Descripción)
