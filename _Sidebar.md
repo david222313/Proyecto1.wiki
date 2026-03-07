@@ -12,5 +12,6 @@
 
 *[Prototipos](Prototipos)
 
+#### Versión anterior
 
 [Diagrama de clases](Diagrama_de_clases)
