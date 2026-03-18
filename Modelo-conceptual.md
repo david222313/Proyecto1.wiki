@@ -3,7 +3,8 @@
 Este documento describe el modelo conceptual del sistema de **venta de boletas para eventos**.
 
 ## Diagrama Conceptual
-<img width="578" height="348" alt="TL9DImD13BqN-X_27eMM5Y_IareyU114mOEtT2RjXivEbcoseE9_TsRwjLeyxPlalMJUsxdj3DNw9en7nXO8diHJ45XATDHQZm4cyCgTKOFW2TueMW7t4iYm6u_6eq1h0nDGtjG6dfMSiSJSwhOSMrHi8AQv7RLmCnjM5UFsiXeuadsq1A9Mox3Z0dRTdPdogZTwT19V-PDWbdUL7ZpiqWq" src="https://github.com/user-attachments/assets/33e95347-1ead-4c98-9b53-dbbc5ab877fc" />
+
+<img width="578" height="348" alt="image" src="https://github.com/user-attachments/assets/83026c22-a644-496f-8403-86a510e97340" />
 
 
 ---
