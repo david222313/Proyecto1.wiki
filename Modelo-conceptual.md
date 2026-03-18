@@ -1,92 +1,44 @@
 # Modelo Conceptual
 
-<div align="center">
+Este documento describe el modelo conceptual del sistema de **venta de boletas para eventos**.
 
-![Modelo Conceptual](https://www.plantuml.com/plantuml/png/SoWkIImgAStDuNBAJrBGjLDmpCbCJbMmKiX8pSd9vt98pKi1IW80)
+## Diagrama Conceptual
 
-</div>
-
-## Diagrama
-```plantuml
-@startuml ModeloConceptual
-skinparam classAttributeIconSize 0
-skinparam classBorderColor #2d6cdf
-skinparam classBackgroundColor #1c2333
-skinparam classFontStyle bold
-skinparam ArrowColor #58a6ff
-skinparam linetype ortho
-
-class Evento {
-  nombre
-  fecha
-  hora
-  lugar
-  patrocinador
-}
-class Zona {
-  nombre
-  precio
-  cantidadBoletas
-}
-class Boleta {
-  numero
-  estado
-}
-class Comprador {
-  nombre
-  identificacion
-}
-class Compra {
-  fechaReserva
-  estado
-}
-class Pago {
-  numeroComprobante
-  valorPagado
-  metodoPago
-}
-
-Evento "1" -- "1..*" Zona    : tiene >
-Zona   "1" -- "0..*" Boleta  : contiene >
-Comprador "1" -- "0..*" Compra : realiza >
-Compra "1" -- "1..10" Boleta  : reserva >
-Compra "1" -- "0..1"  Pago    : registra >
-@enduml
-` ` `  ← quita los espacios entre ` al pegar
+![Modelo Conceptual](https://www.plantuml.com/plantuml/png/SoWkIImgAStDuNBKqBLJSCfFibBmICt9oKpCIyqhKgZcKb3CJbMmKiX8pSd9p4ajBbO8pSd91a0)
 
 ---
 
-## Diccionario de Conceptos
+## Descripción de Entidades
 
 | Concepto | Descripción | Observaciones |
-|---|---|---|
-| Evento | Espectáculo programado con nombre, fecha, hora, lugar y patrocinador. | Cada evento debe tener tres zonas: A, B y C. |
-| Zona | Localidad dentro del evento donde se distribuyen las boletas. | Zona A: $200.000 – Zona B: $100.000 – Zona C: $50.000 |
-| Boleta | Derecho de ingreso a un evento en una zona específica. | Puede estar disponible, reservada o pagada. |
-| Comprador | Persona que adquiere boletas. | Se identifica por número de cédula. |
-| Compra | Registro de adquisición de una o varias boletas. | Máximo 10 boletas. Se cancela si no se paga en 24 horas. |
-| Pago | Registro del pago realizado para confirmar una compra. | Solo 1 pago por compra. Debe coincidir con el valor total. |
-| Evento–Zona | Relaciona un evento con sus zonas disponibles. | Relación uno a muchos (1:N). |
-| Zona–Boleta | Relaciona cada zona con las boletas que contiene. | La cantidad depende de la capacidad definida. |
-| Comprador–Compra | Relaciona al comprador con las compras realizadas. | Un comprador puede tener varias compras. |
-| Compra–Pago | Relaciona la compra con su respectivo pago. | Si no hay pago en 24h, la compra se cancela y las boletas se liberan. |
+|----------|-------------|---------------|
+| Evento | Representa un espectáculo programado con nombre, fecha, hora, lugar y patrocinador. | Cada evento tiene tres zonas: A, B y C. |
+| Zona | Representa una localidad dentro del evento donde se distribuyen las boletas. | Zona A: 200.000 — Zona B: 100.000 — Zona C: 50.000 |
+| Boleta | Representa el derecho de ingreso a un evento en una zona específica. | Puede estar disponible, reservada o pagada. |
+| Comprador | Persona que adquiere las boletas. | Se identifica por número de cédula. |
+| Compra | Registro de la adquisición de una o varias boletas. | Máximo 10 boletas por compra. |
+| Pago | Registro del pago realizado para confirmar una compra. | Solo se permite un pago por compra. |
 
 ---
 
-## Reglas de Negocio
+## Relaciones
 
-- ⏱ La compra se cancela automáticamente si no se paga en **24 horas**.
-- 🎫 Máximo **10 boletas** por compra.
-- 💳 Solo **1 pago** por compra y debe ser exactamente el valor total.
-- 🆔 El comprador se identifica por **número de cédula**.
-- 🗺 Cada evento tiene obligatoriamente zonas **A, B y C**.
-```
+| Relación | Descripción | Observaciones |
+|----------|-------------|---------------|
+| Evento - Zona | Relaciona un evento con sus zonas disponibles. | Relación 1:N |
+| Zona - Boleta | Relaciona cada zona con las boletas que contiene. | Depende de la capacidad de la zona |
+| Comprador - Compra | Relaciona el comprador con sus compras realizadas. | Un comprador puede tener varias compras |
+| Compra - Pago | Relaciona la compra con su pago correspondiente | Si no hay pago en 24 horas la compra se cancela |
 
-**Pasos para aplicarlo:**
+---
 
-1. Ve a tu wiki → página `_Sidebar` → pega el primer bloque de código
-2. Crea una **nueva página** llamada `Modelo conceptual`
-3. Pega el segundo bloque en esa página
-4. Guarda ambas páginas
+## Reglas de negocio
 
-> ⚠️ El bloque `plantuml` solo renderiza si tu repositorio tiene habilitado un plugin de PlantUML (como `mermaid` está habilitado por defecto en GitHub, PlantUML **no lo está**). Si no funciona, puedes generar la imagen en [plantuml.com](https://www.plantuml.com/plantuml/uml/) y subir la imagen al repo, luego referenciarla con `![](ruta/imagen.png)`.
+- Cada evento debe tener **tres zonas (A, B y C)**.
+- Una compra puede contener **máximo 10 boletas**.
+- Solo se permite **un pago por compra**.
+- Si el pago **no se realiza en 24 horas**, la compra se cancela.
+- Las boletas pueden estar en estado:
+  - Disponible
+  - Reservada
+  - Pagada
